@@ -342,6 +342,12 @@ CHANGELOG
     notes, and the flight log - every flight recorded by the Link, GPX /
     KML download and replay on the map.
   - German user interface (SETUP > Language).
+  - Tells you when phones and tablets are blocked (Windows firewall rule
+    missing, e.g. after moving the package, or the network set to Public):
+    on the MAP / TAXI page of the tablet app and as a notification of the
+    Link in the notification area.
+  - A page left open on a device loads itself again after BATCtoEFB Link
+    was updated, so it never runs an old version.
 - The tablet app has no MAP and TAXI pages any more: they moved to
   BATCtoEFB Link, so nothing heavy is drawn in the sim (VR). The airport
   module (modules/BatcAirport.wasm) is gone from the package.
