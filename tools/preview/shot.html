@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>BATCtoEFB screenshot</title>
+	<!-- 1920 x 1080 store images (flightsim.to): caption left, the real app with fixed
+	     test data right. Not part of the package.
+	     http://127.0.0.1:8768/tools/preview/shot.html?scene=atc|map|trackup|freq|setup|prompt
+	     Rendered by tools/make-shots.ps1 (needs node tools/preview/serve.js). -->
+	<style>
+		html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+		body { background: #0e1114; font-family: Consolas, "Courier New", monospace; position: relative; }
+		.glow { position: absolute; left: -200px; top: -200px; width: 900px; height: 900px; border-radius: 50%;
+			background: radial-gradient(circle, rgba(40,92,144,.35) 0%, rgba(40,92,144,0) 70%); }
+		.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #285c90; }
+		.side { position: absolute; left: 70px; top: 0; width: 470px; height: 1080px; display: flex; flex-direction: column; justify-content: center; }
+		.logo { display: flex; align-items: center; margin-bottom: 18px; }
+		.logo svg { width: 74px; height: 74px; margin-right: 18px; }
+		.name { font-size: 58px; font-weight: bold; color: #d8d8e0; letter-spacing: 1px; }
+		.name span { color: #5b9bd8; }
+		.tag { font-size: 16px; color: #808890; letter-spacing: 2px; margin-bottom: 70px; }
+		.head { font-size: 40px; font-weight: bold; color: #d8d8e0; line-height: 1.2; margin-bottom: 26px; }
+		.head span { color: #5b9bd8; }
+		ul { list-style: none; margin: 0; padding: 0; }
+		li { font-size: 21px; color: #b8c0c8; line-height: 1.45; margin-bottom: 16px; padding-left: 30px; position: relative; }
+		li:before { content: ""; position: absolute; left: 0; top: 9px; width: 12px; height: 12px; background: #2e7a52; border-radius: 2px; }
+		.foot { position: absolute; left: 70px; bottom: 44px; font-size: 15px; color: #5c646c; letter-spacing: 1px; }
+		.tablet { position: absolute; right: 60px; top: 126px; width: 1280px; height: 800px; border: 14px solid #050607; border-radius: 26px;
+			box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 2px #2a2e33; overflow: hidden; background: #14181c; }
+		.status { position: absolute; left: 0; right: 0; top: 0; height: 48px; background: #0b0d10; z-index: 20; color: #8a929a; font-size: 15px;
+			display: flex; align-items: center; justify-content: space-between; padding: 0 22px; box-sizing: border-box; }
+		.status b { color: #c8d0d8; font-weight: normal; }
+		.dock { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #0b0d10; z-index: 20; }
+	</style>
+	<link rel="stylesheet" href="/src/ui/Batc.css"/>
+	<link rel="stylesheet" href="/src/efb/efb.css"/>
+	<script>
+		// fresh settings for every image (the scene sets what it needs)
+		var store = {};
+		function GetStoredData(k) { return store[k] || ""; }
+		function SetStoredData(k, v) { store[k] = v; }
+		window.FAKE_FLOWN_NM = 150;
+	</script>
+	<script src="/tools/preview/fake-sim.js"></script>
+	<script src="/shot-bundle.js"></script>
+</head>
+<body>
+	<div class="glow"></div>
+	<div class="side">
+		<div class="logo">
+			<svg viewBox="0 0 64 64"><path fill="#5b9bd8" fill-rule="evenodd" d="M30.5 2H33.5V9H30.5ZM19 9H45L50 15H14ZM14 16H50L46 30H18ZM20 19V25H26V19ZM29 19V25H35V19ZM38 19V25H44V19ZM15 31H49V35H15ZM23 36H41L44 56H20ZM29 41V49H35V41ZM10 57H54V62H10Z"/></svg>
+			<div class="name">BATC<span>to</span>EFB</div>
+		</div>
+		<div class="tag">BEYONDATC ON YOUR EFB TABLET | MSFS 2024</div>
+		<div class="head" id="head"></div>
+		<ul id="points"></ul>
+	</div>
+	<div class="foot">Freeware by kobiwaldi - needs the BeyondATC app - not made by BeyondATC</div>
+	<div class="tablet">
+		<div class="status"><span>EFB</span><b>BATCtoEFB</b><span></span></div>
+		<div class="bx-efb"><section id="efb"></section></div>
+		<div class="dock"></div>
+	</div>
+	<div class="bar"></div>
+</body>
+</html>

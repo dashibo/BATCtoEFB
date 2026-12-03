@@ -1,0 +1,25 @@
+# build tools and build output (made by build.ps1)
+node_modules/
+obj/
+build/
+release/
+link/bin/
+link/obj/
+link/web/
+
+# the sim package: only its manifest is a source, the rest is built
+kobiwaldi-batctoefb/*
+!kobiwaldi-batctoefb/manifest.json
+
+# raw Natural Earth downloads (tools/make-basemap.js turns them into src/data)
+tools/naturalearth/
+
+# sim scenery sample (Microsoft data, not public); tests skip without it
+tools/test-data/airport-rjtt-sim.json
+
+# old states kept locally
+archive/
+
+# local tool settings
+.claude/
+*.log

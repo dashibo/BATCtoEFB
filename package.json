@@ -1,0 +1,14 @@
+{
+  "name": "batctoefb-build",
+  "private": true,
+  "description": "Build tools for the BATCtoEFB app (not part of the sim package)",
+  "scripts": {
+    "build:efb": "node tools/build-efb.js",
+    "preview": "node tools/preview/serve.js",
+    "fake": "node tools/preview/fake-batc.js",
+    "test": "node tools/test-core.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.21.5"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "fetch": {
+    "status": "Success"
+  },
+  "params": {
+    "units": "kgs"
+  },
+  "general": {
+    "icao_airline": "AUA",
+    "flight_number": "7KE",
+    "route": "LANUX Y868 DOSUX L856 LNZ T161 ABNUD SBG ROKIL",
+    "initial_altitude": "34000"
+  },
+  "atc": {
+    "callsign": "AUA7KE"
+  },
+  "fuel": {
+    "plan_landing": "3150"
+  },
+  "origin": {
+    "icao_code": "LOWW",
+    "name": "Vienna Schwechat",
+    "pos_lat": "48.110278",
+    "pos_long": "16.569722",
+    "elevation": "600"
+  },
+  "destination": {
+    "icao_code": "EDDM",
+    "name": "Munich",
+    "pos_lat": "48.353783",
+    "pos_long": "11.786086",
+    "elevation": "1487"
+  },
+  "navlog": {
+    "fix": [
+      {
+        "ident": "LANUX",
+        "name": "LANUX",
+        "type": "wpt",
+        "pos_lat": "48.301",
+        "pos_long": "16.012",
+        "altitude_feet": "9000",
+        "time_total": "300"
+      },
+      {
+        "ident": "TOC",
+        "name": "TOP OF CLIMB",
+        "type": "ltlg",
+        "pos_lat": "48.352",
+        "pos_long": "15.420",
+        "altitude_feet": "34000",
+        "time_total": "840"
+      },
+      {
+        "ident": "DOSUX",
+        "name": "DOSUX",
+        "type": "wpt",
+        "pos_lat": "48.284",
+        "pos_long": "14.788",
+        "altitude_feet": "34000",
+        "time_total": "1500"
+      },
+      {
+        "ident": "LNZ",
+        "name": "LINZ",
+        "type": "vor",
+        "pos_lat": "48.231",
+        "pos_long": "14.190",
+        "altitude_feet": "34000",
+        "time_total": "1980"
+      },
+      {
+        "ident": "ABNUD",
+        "name": "ABNUD",
+        "type": "wpt",
+        "pos_lat": "48.104",
+        "pos_long": "13.402",
+        "altitude_feet": "34000",
+        "time_total": "2700"
+      },
+      {
+        "ident": "SBG",
+        "name": "SALZBURG",
+        "type": "vor",
+        "pos_lat": "47.972",
+        "pos_long": "12.894",
+        "altitude_feet": "34000",
+        "time_total": "3120"
+      },
+      {
+        "ident": "TOD",
+        "name": "TOP OF DESCENT",
+        "type": "ltlg",
+        "pos_lat": "48.045",
+        "pos_long": "12.520",
+        "altitude_feet": "34000",
+        "time_total": "3420"
+      },
+      {
+        "ident": "ROKIL",
+        "name": "ROKIL",
+        "type": "wpt",
+        "pos_lat": "48.214",
+        "pos_long": "12.071",
+        "altitude_feet": "11000",
+        "time_total": "3780"
+      },
+      {
+        "ident": "EDDM",
+        "name": "MUNICH",
+        "type": "apt",
+        "pos_lat": "48.353783",
+        "pos_long": "11.786086",
+        "altitude_feet": "1487",
+        "time_total": "4260"
+      }
+    ]
+  },
+  "times": {
+    "sched_out": "1796073600",
+    "sched_off": "1796074200"
+  },
+  "alternate": {
+    "icao_code": "EDDN",
+    "name": "Nuremberg",
+    "pos_lat": "49.4987",
+    "pos_long": "11.0669"
+  }
+}

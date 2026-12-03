@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<title>BATCtoEFB preview</title>
+	<!-- Browser preview of the EFB app. Not part of the package.
+	     Start: node tools/preview/serve.js  and  node tools/preview/fake-batc.js
+	     http://127.0.0.1:8768/              -> fake BeyondATC (port 41718)
+	     http://127.0.0.1:8768/?port=41716   -> the real BeyondATC app (clicks act on the running flight!) -->
+	<style>
+		body { margin: 0; padding: 16px; background: #3a3f47; font-family: sans-serif; }
+		.label { color: #ccc; font-size: 12px; margin-bottom: 6px; }
+		.tablet { width: 1280px; max-width: calc(100vw - 60px); height: 800px; border: 14px solid #111; border-radius: 22px;
+			box-shadow: 0 4px 20px rgba(0,0,0,.4); overflow: hidden; position: relative; }
+		.topbar { position: absolute; left: 0; top: 0; right: 0; height: 52px; background: rgba(20,24,28,.85); color: #889; font-size: 12px;
+			padding: 8px 16px; box-sizing: border-box; z-index: 20; pointer-events: none; }
+		.dock { position: absolute; left: 0; bottom: 0; right: 0; height: 40px; background: rgba(11,13,16,.92); color: #889; font-size: 12px;
+			display: flex; align-items: center; justify-content: center; z-index: 20; pointer-events: none; }
+		.tools { color: #ccc; font-size: 12px; margin-top: 8px; line-height: 2; }
+		.tools button { margin-right: 4px; }
+	</style>
+	<link rel="stylesheet" href="/src/ui/Batc.css"/>
+	<link rel="stylesheet" href="/src/efb/efb.css"/>
+	<script>
+		function GetStoredData(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+		function SetStoredData(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+		function tabletSize(w, h) { var t = document.querySelector(".tablet"); t.style.width = w + "px"; t.style.height = h + "px"; window.batc && window.batc.render(); }
+		function fake(x) { var r = new XMLHttpRequest(); r.open("GET", "http://127.0.0.1:" + window.fakePort + "/ctl?do=" + x, true); r.send(); }
+	</script>
+	<script src="/tools/preview/fake-sim.js"></script>
+	<script src="/preview-bundle.js"></script>
+</head>
+<body>
+	<div class="label">EFB app (tablet screen) - fake BeyondATC: Austrian 7KE, LOWW to EDDM</div>
+	<div class="tablet"><div class="topbar">EFB status bar (lies over the app)</div><div class="bx-efb"><section id="efb"></section></div>
+		<div class="dock">EFB app bar with the app icons (lies over the app)</div></div>
+	<div class="tools">Screen:
+		<button onclick="tabletSize(1280, 800)">1280 x 800</button>
+		<button onclick="tabletSize(1024, 700)">1024 x 700</button>
+		<button onclick="tabletSize(700, 760)">700 x 760</button>
+		<br>Fake app:
+		<button onclick="fake('menu')">main menu</button>
+		<button onclick="fake('loggedout')">logged out</button>
+		<button onclick="fake('start')">load flight</button>
+		<button onclick="fake('ready')">ready</button>
+		<button onclick="fake('turnaround')">turnaround</button>
+		<button onclick="fake('prompt')">prompt</button>
+		<button onclick="fake('warning')">warning</button>
+		<button onclick="fake('error')">fatal error</button>
+		<button onclick="fake('traffic')">traffic msg</button>
+		<button onclick="fake('cpdlc')">CPDLC msg</button>
+		<button onclick="fake('queued')">queued request</button>
+		<button onclick="fake('mute')">mute</button>
+		<button onclick="fake('unmute')">unmute</button>
+		<button onclick="fake('com2off')">no COM2</button>
+		<button onclick="fake('drop')">drop connection</button>
+	</div>
+</body>
+</html>

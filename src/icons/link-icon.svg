@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+	<!-- BATCtoEFB Link: the BATCtoEFB tower (blue) sending to your devices (orange waves).
+	     Rendered by tools\make-link-icon.ps1 (exe icon, tray, browser and home screen icons). -->
+	<rect x="1" y="1" width="62" height="62" rx="13" fill="#1c2228"/>
+	<rect x="1.75" y="1.75" width="60.5" height="60.5" rx="12.3" fill="none" stroke="#2d4a66" stroke-width="1.5"/>
+	<g transform="translate(1 12) scale(0.78)">
+		<path fill="#5b9bd8" fill-rule="evenodd" d="M30.5 2H33.5V9H30.5ZM19 9H45L50 15H14ZM14 16H50L46 30H18ZM20 19V25H26V19ZM29 19V25H35V19ZM38 19V25H44V19ZM15 31H49V35H15ZM23 36H41L44 56H20ZM29 41V49H35V41ZM10 57H54V62H10Z"/>
+	</g>
+	<g fill="none" stroke="#e0a848" stroke-linecap="round" stroke-width="3.6">
+		<path d="M46 8.5A5.5 5.5 0 0 1 51.5 14"/>
+		<path d="M46 3.5A10.5 10.5 0 0 1 56.5 14"/>
+	</g>
+	<circle cx="46" cy="14" r="2.6" fill="#e0a848"/>
+</svg>

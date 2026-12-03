@@ -1,0 +1,1982 @@
+/* BATCtoEFB window.
+   Look: TechLog-Dark (same colors as TOD Pause and VFRaTc).
+   Written for the sim's HTML engine (Coherent GT): no flex "gap", no grid,
+   no flex-wrap, no :empty - spacing comes from margins, columns are built by
+   script. Content keeps its natural height and scrolls. Sizes are em relative
+   to .bx-main (font size set by the TEXT SIZE option). */
+
+.bx-main {
+	--bg: #14181c;
+	--card: #202329;
+	--card-line: #34383c;
+	--note: #1c2024;
+	--info: #1a2630;
+	--info-bar: #3c6ca0;
+	--text-hi: #d8d8e0;
+	--text: #c0c8d0;
+	--muted: #808890;
+	--accent: #5b9bd8;
+	--link: #5a80b0;
+	--btn: #343840;
+	--btn-hover: #3c414a;
+	--btn-text: #c4ccd4;
+	--sel: #285c90;
+	--sel-line: #3a78b5;
+	--sel-text: #b0d4f4;
+	--on: #1c6844;
+	--on-text: #b0e0c8;
+	--off-dis: #282c30;
+	--off-dis-text: #5c6068;
+	--red: #8c3030;
+	--red-text: #f2c8c8;
+	--warn: #d8a050;
+	--chip-auto: #17392a;
+	--chip-auto-line: #2e7a52;
+	--chip-auto-text: #a8e0c4;
+	--chip-man: #1d3a5a;
+	--chip-man-line: #3a78b5;
+	--chip-man-text: #b8d8f8;
+	--chip-miss: #4a3416;
+	--chip-miss-line: #b07a30;
+	--chip-miss-text: #f0c890;
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Roboto Mono", "DejaVu Sans Mono", Consolas, monospace;
+	font-size: 15px;
+	line-height: 1.35;
+}
+
+.bx-main * {
+	box-sizing: border-box;
+}
+
+.bx-hidden {
+	display: none !important;
+}
+
+.bx-main svg {
+	width: 1.05em;
+	height: 1.05em;
+	fill: currentColor;
+	flex: 0 0 auto;
+}
+
+.bx-scroll {
+	width: 100%;
+	height: 100%;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 0.9em 1.1em 1.4em;
+}
+
+/* ---- Header ---- */
+
+.bx-head {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.8em;
+}
+
+.bx-titles {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-right: 1em;
+}
+
+.bx-title {
+	font-size: 1.45em;
+	font-weight: bold;
+	color: var(--text-hi);
+	letter-spacing: 0.02em;
+}
+
+.bx-title span {
+	color: var(--accent);
+}
+
+.bx-subtitle {
+	display: flex;
+	align-items: center;
+	font-size: 0.82em;
+	color: var(--muted);
+	margin-top: 0.1em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-dot {
+	flex: 0 0 auto;
+	width: 0.65em;
+	height: 0.65em;
+	border-radius: 50%;
+	margin-right: 0.5em;
+	background: #d05a5a;
+}
+
+.bx-dot.on { background: #3cb878; }
+.bx-dot.wait { background: var(--warn); }
+
+.bx-pages {
+	flex: 0 0 auto;
+	width: 27em;
+}
+
+.bx-home {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	height: 2.15em;
+	margin: 0 0 0 0.7em;
+	padding: 0 0.7em;
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: bold;
+	color: var(--red-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.bx-home svg {
+	margin-right: 0.45em;
+}
+
+.bx-home:hover {
+	background: var(--red);
+}
+
+.bx-home.off {
+	width: 0;
+	padding: 0;
+	margin: 0;
+	background: transparent;
+	cursor: default;
+}
+
+/* ---- Segmented buttons (blue selection) ---- */
+
+.bx-seg {
+	display: flex;
+}
+
+.bx-seg button {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 2.15em;
+	line-height: 2.05em;
+	margin: 0;
+	padding: 0 0.4em;
+	text-align: center;
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-left: 1px solid var(--bg);
+	border-radius: 0;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-seg button:first-child {
+	border-left: none;
+	border-radius: 3px 0 0 3px;
+}
+
+.bx-seg button:last-child {
+	border-radius: 0 3px 3px 0;
+}
+
+.bx-seg button:hover {
+	background: var(--btn-hover);
+}
+
+.bx-seg button.on {
+	color: var(--sel-text);
+	background: var(--sel);
+}
+
+/* ---- Cards ---- */
+
+.bx-card {
+	background: var(--card);
+	border: 1px solid var(--card-line);
+	border-radius: 4px;
+	padding: 0.7em 0.9em;
+	margin-bottom: 0.7em;
+}
+
+.bx-label {
+	font-size: 0.85em;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	margin-bottom: 0.55em;
+}
+
+.bx-cardhead {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.55em;
+}
+
+.bx-cardhead .bx-label {
+	flex: 1 1 auto;
+	margin-bottom: 0;
+}
+
+.bx-count {
+	flex: 0 0 auto;
+	font-size: 0.75em;
+	font-weight: bold;
+	color: var(--sel-text);
+	background: var(--sel);
+	border-radius: 2px;
+	padding: 0.05em 0.45em;
+}
+
+.bx-lnote {
+	flex: 0 0 auto;
+	font-size: 0.75em;
+	color: var(--warn);
+}
+
+.bx-hint {
+	font-size: 0.85em;
+	color: var(--muted);
+	margin-top: 0.6em;
+}
+
+.bx-hint.first {
+	margin-top: 0;
+}
+
+.bx-hint.err {
+	color: #e07070;
+}
+
+.bx-empty {
+	color: var(--muted);
+	padding: 0.4em 0.1em;
+}
+
+/* ---- Status box (full-page states) ---- */
+
+.bx-status {
+	display: flex;
+	align-items: flex-start;
+	background: var(--info);
+	border: 1px solid var(--card-line);
+	border-left: 4px solid var(--info-bar);
+	border-radius: 3px;
+	padding: 0.8em 1em;
+	margin-bottom: 0.7em;
+}
+
+.bx-sdot {
+	flex: 0 0 auto;
+	width: 0.8em;
+	height: 0.8em;
+	border-radius: 50%;
+	background: var(--accent);
+	margin: 0.3em 0.8em 0 0;
+}
+
+.bx-sbody {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.bx-stitle {
+	font-weight: bold;
+	color: var(--text-hi);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.bx-stext {
+	color: var(--text);
+	margin-top: 0.25em;
+}
+
+.bx-ssub {
+	font-size: 0.82em;
+	color: var(--muted);
+	margin-top: 0.35em;
+}
+
+.bx-status.red { border-left-color: #b04848; }
+.bx-status.red .bx-sdot { background: #d05a5a; }
+.bx-status.orange { border-left-color: var(--warn); }
+.bx-status.orange .bx-sdot { background: var(--warn); }
+.bx-status.green { border-left-color: #2e9a64; }
+.bx-status.green .bx-sdot { background: #3cb878; }
+
+.bx-load {
+	height: 0.7em;
+	background: var(--bg);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	margin-top: 0.6em;
+	overflow: hidden;
+}
+
+.bx-loadfill {
+	height: 100%;
+	background: var(--sel-line);
+}
+
+/* ---- Buttons ---- */
+
+.bx-actions {
+	display: flex;
+	margin-top: 0.7em;
+}
+
+.bx-actions.first {
+	margin-top: 0;
+}
+
+.bx-btn {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 2.4em;
+	margin: 0 0 0 0.7em;
+	padding: 0 0.5em;
+	font-family: inherit;
+	font-size: 0.9em;
+	font-weight: bold;
+	letter-spacing: 0.04em;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-btn:first-child {
+	margin-left: 0;
+}
+
+.bx-btn.big {
+	height: 2.8em;
+}
+
+.bx-btn:hover { background: var(--btn-hover); }
+.bx-btn.blue { color: var(--sel-text); background: var(--sel); }
+.bx-btn.blue:hover { background: #2e6aa4; }
+.bx-btn.green { color: var(--on-text); background: var(--on); }
+.bx-btn.green:hover { background: #227a50; }
+.bx-btn.red { color: var(--red-text); background: var(--red); }
+.bx-btn.red:hover { background: #a03838; }
+
+.bx-mini {
+	flex: 0 0 auto;
+	height: 2.1em;
+	line-height: 2.1em;
+	padding: 0 0.7em;
+	margin: 0 0 0 0.6em;
+	font-family: inherit;
+	font-size: 0.78em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.bx-mini:hover { background: var(--btn-hover); }
+
+.bx-toggle {
+	flex: 0 0 auto;
+	min-width: 3.4em;
+	height: 1.85em;
+	line-height: 1.85em;
+	padding: 0 0.6em;
+	margin: 0 0 0 0.6em;
+	text-align: center;
+	font-family: inherit;
+	font-size: 0.85em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.bx-toggle:hover { background: var(--btn-hover); }
+.bx-toggle.on { color: var(--on-text); background: var(--on); }
+.bx-toggle.on:hover { background: #227a50; }
+.bx-toggle.lock,
+.bx-toggle.lock:hover { color: var(--off-dis-text); background: var(--off-dis); cursor: default; }
+
+/* ---- Option rows ---- */
+
+.bx-opt {
+	display: flex;
+	align-items: center;
+	min-height: 2.5em;
+	padding: 0.25em 0;
+	border-bottom: 1px solid var(--card-line);
+}
+
+.bx-opt:last-child {
+	border-bottom: none;
+}
+
+.bx-optname {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: bold;
+	color: var(--text-hi);
+	font-size: 0.92em;
+}
+
+.bx-optsub {
+	font-weight: normal;
+	font-size: 0.85em;
+	color: var(--muted);
+	margin-top: 0.1em;
+}
+
+.bx-opt.off .bx-optname {
+	color: var(--off-dis-text);
+}
+
+.bx-opt.off .bx-pick,
+.bx-opt.off .bx-sample,
+.bx-opt.off .bx-step {
+	border-color: var(--off-dis);
+	color: var(--off-dis-text);
+	background: var(--off-dis);
+	cursor: default;
+}
+
+.bx-optseg {
+	flex: 0 0 12em;
+	margin-left: 0.6em;
+}
+
+.bx-stepper {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	margin-left: 0.6em;
+}
+
+.bx-step {
+	width: 2.4em;
+	height: 1.9em;
+	margin: 0;
+	padding: 0;
+	font-family: inherit;
+	font-size: 1em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-step:hover { background: var(--btn-hover); }
+
+.bx-stepv {
+	min-width: 3.6em;
+	text-align: center;
+	font-size: 1.1em;
+	font-weight: bold;
+	color: var(--text-hi);
+}
+
+.bx-pickrow {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	max-width: 60%;
+	margin-left: 0.6em;
+}
+
+.bx-sample {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2em;
+	height: 1.9em;
+	margin: 0 0.4em 0 0;
+	padding: 0;
+	color: var(--accent);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-sample:hover { background: var(--btn-hover); }
+
+.bx-pick {
+	flex: 0 1 auto;
+	min-width: 6em;
+	max-width: 100%;
+	height: 1.9em;
+	line-height: 1.9em;
+	margin: 0;
+	padding: 0 0.7em;
+	text-align: left;
+	font-family: inherit;
+	font-size: 0.9em;
+	font-weight: bold;
+	color: var(--sel-text);
+	background: var(--note);
+	border: 1px solid var(--sel-line);
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-pick:hover { background: #1b2633; }
+
+.bx-meter {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	margin-left: 0.6em;
+}
+
+.bx-meterbar {
+	width: 7em;
+	height: 0.6em;
+	background: var(--bg);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	overflow: hidden;
+}
+
+.bx-meterfill { height: 100%; background: #3cb878; }
+.bx-meterfill.orange { background: var(--warn); }
+.bx-meterfill.red { background: #d05a5a; }
+
+.bx-meterv {
+	min-width: 5em;
+	text-align: right;
+	font-weight: bold;
+	color: var(--text-hi);
+	margin-left: 0.6em;
+}
+
+/* ---- Radios ---- */
+
+/* COM1 | COM2 | CALL side by side in one row */
+.bx-radios {
+	padding: 0.35em 0.7em;
+	margin-bottom: 0.45em;
+}
+
+.bx-comrow {
+	display: flex;
+	align-items: center;
+}
+
+.bx-com {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	min-height: 1.9em;
+	padding: 0 0.7em;
+	border-left: 1px solid var(--card-line);
+}
+
+.bx-com:first-child {
+	padding-left: 0;
+	border-left: none;
+}
+
+.bx-com:last-child {
+	padding-right: 0;
+}
+
+.bx-callsign { color: #a8d8ff; }
+
+.bx-comk {
+	flex: 0 0 3.3em;
+	font-size: 0.8em;
+	font-weight: bold;
+	color: var(--accent);
+	letter-spacing: 0.04em;
+}
+
+.bx-comname {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: bold;
+	color: var(--text-hi);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-comname.dim {
+	font-weight: normal;
+	color: var(--muted);
+}
+
+.bx-comfreq {
+	flex: 0 0 auto;
+	font-size: 1.05em;
+	font-weight: bold;
+	color: var(--sel-text);
+	margin-left: 0.7em;
+}
+
+.bx-comshort {
+	flex: 0 0 auto;
+	color: var(--muted);
+	margin-left: 0.6em;
+}
+
+.bx-tag {
+	flex: 0 0 auto;
+	font-size: 0.7em;
+	font-weight: bold;
+	color: var(--sel-text);
+	background: var(--sel);
+	border-radius: 2px;
+	padding: 0.1em 0.45em;
+	margin-left: 0.7em;
+}
+
+.bx-tag.red { color: var(--red-text); background: var(--red); }
+.bx-tag.cpdlc { color: var(--chip-miss-text); background: var(--chip-miss); }
+
+/* ---- Info boxes from the app (ATC page): title and value in one line ---- */
+
+.bx-ibox {
+	margin: 0 -0.2em 0.25em;
+}
+
+.bx-iboxrow {
+	display: flex;
+	align-items: stretch;
+}
+
+.bx-ib {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding: 0 0.2em 0.25em;
+}
+
+.bx-ibin {
+	display: flex;
+	align-items: baseline;
+	background: var(--info);
+	border: 1px solid var(--card-line);
+	border-left: 3px solid var(--info-bar);
+	border-radius: 3px;
+	padding: 0.2em 0.5em;
+	white-space: nowrap;
+	overflow: hidden;
+}
+
+.bx-ibt {
+	flex: 0 0 auto;
+	font-size: 0.72em;
+	color: #7fa8c8;
+	letter-spacing: 0.04em;
+	margin-right: 0.5em;
+}
+
+.bx-ibv {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-weight: bold;
+	color: var(--text-hi);
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* ---- Info boxes (MAP info bar) ---- */
+
+.bx-chips {
+	margin: 0 -0.35em 0.35em;
+}
+
+.bx-chiprow {
+	display: flex;
+	align-items: stretch;
+}
+
+.bx-chip {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding: 0 0.35em 0.35em;
+}
+
+.bx-chipin {
+	height: 100%;
+	background: var(--info);
+	border: 1px solid var(--card-line);
+	border-left: 4px solid var(--info-bar);
+	border-radius: 3px;
+	padding: 0.3em 0.6em;
+}
+
+.bx-chipt {
+	font-size: 0.72em;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.bx-chipv {
+	font-weight: bold;
+	color: var(--text-hi);
+	margin-top: 0.1em;
+}
+
+/* ---- Actions ---- */
+
+.bx-comms,
+.bx-sent {
+	display: flex;
+	align-items: baseline;
+	background: var(--info);
+	border-left: 4px solid var(--info-bar);
+	border-radius: 3px;
+	padding: 0.5em 0.8em;
+	margin-bottom: 0.5em;
+}
+
+.bx-comms.orange { border-left-color: var(--warn); }
+.bx-comms.grey { border-left-color: var(--card-line); }
+.bx-sent { border-left-color: #2e9a64; }
+
+.bx-commsk {
+	flex: 0 0 auto;
+	font-size: 0.72em;
+	font-weight: bold;
+	color: var(--accent);
+	letter-spacing: 0.04em;
+	margin-right: 0.8em;
+}
+
+.bx-comms.orange .bx-commsk { color: var(--warn); }
+.bx-comms.grey .bx-commsk { color: var(--muted); }
+.bx-sent .bx-commsk { color: #3cb878; }
+
+.bx-commst {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var(--text-hi);
+}
+
+.bx-action {
+	display: block;
+	width: 100%;
+	text-align: left;
+	margin: 0 0 0.3em;
+	padding: 0.55em 0.8em;
+	font-family: inherit;
+	font-size: 0.95em;
+	font-weight: bold;
+	line-height: 1.3;
+	color: var(--text-hi);
+	background: var(--note);
+	border: 1px solid var(--card-line);
+	border-left: 3px solid var(--sel-line);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-action:hover {
+	background: #1b2633;
+	border-color: var(--sel-line);
+}
+
+.bx-action:last-child {
+	margin-bottom: 0;
+}
+
+/* ---- ATC log ---- */
+
+.bx-logcard {
+	padding-bottom: 0.5em;
+}
+
+.bx-logwrap {
+	display: flex;
+	align-items: stretch;
+}
+
+/* scrolled by script (own scroll bar next to it) */
+.bx-logbox {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 20em;
+	overflow: hidden;
+	padding-right: 0.3em;
+}
+
+.bx-lbar {
+	flex: 0 0 1.8em;
+	display: flex;
+	flex-direction: column;
+	margin-left: 0.5em;
+}
+
+.bx-lbtn {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 1.8em;
+	margin: 0;
+	padding: 0;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-lbtn:hover { background: var(--btn-hover); }
+
+.bx-ltrack {
+	position: relative;
+	flex: 1 1 auto;
+	margin: 0.25em 0;
+	background: var(--note);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-lthumb {
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	top: 0;
+	height: 2em;
+	background: var(--sel);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-lthumb:hover { background: var(--sel-line); }
+
+.bx-msg {
+	display: flex;
+	align-items: flex-start;
+	padding: 0.4em 0.2em;
+	border-bottom: 1px solid var(--card-line);
+}
+
+.bx-msg:last-child {
+	border-bottom: none;
+}
+
+/* date over time */
+.bx-mtime {
+	flex: 0 0 4.4em;
+	font-size: 0.68em;
+	line-height: 1.25;
+	color: var(--muted);
+	padding-top: 0.2em;
+}
+
+.bx-mtag {
+	flex: 0 0 3.6em;
+	font-size: 0.72em;
+	font-weight: bold;
+	letter-spacing: 0.04em;
+	color: var(--accent);
+	padding-top: 0.25em;
+}
+
+.bx-mtext {
+	flex: 1 1 auto;
+	min-width: 0;
+	color: var(--text-hi);
+}
+
+.bx-msg.you .bx-mtag { color: #3cb878; }
+.bx-msg.you .bx-mtext { color: var(--chip-auto-text); }
+.bx-msg.atc-tfc .bx-mtext,
+.bx-msg.tfc .bx-mtext { color: var(--muted); }
+.bx-msg.tfc .bx-mtag { color: var(--muted); }
+.bx-msg.cpdlc .bx-mtag,
+.bx-msg.cpdlc-you .bx-mtag { color: var(--warn); }
+.bx-msg.cpdlc-you .bx-mtext { color: var(--chip-miss-text); }
+
+/* ---- Frequencies ---- */
+
+.bx-bar {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.7em;
+}
+
+.bx-barmain {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.bx-route {
+	display: flex;
+	align-items: center;
+}
+
+.bx-apbtn {
+	flex: 0 0 auto;
+	min-width: 5em;
+	height: 2.15em;
+	margin: 0;
+	padding: 0 0.7em;
+	font-family: inherit;
+	font-size: 0.9em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-apbtn:hover { background: var(--btn-hover); }
+.bx-apbtn.on { color: var(--sel-text); background: var(--sel); }
+
+.bx-track {
+	position: relative;
+	flex: 1 1 auto;
+	height: 0.45em;
+	margin: 0 1em;
+	background: var(--btn);
+	border-radius: 3px;
+}
+
+.bx-trackfill {
+	height: 100%;
+	background: var(--sel-line);
+	border-radius: 3px;
+}
+
+.bx-trackdot {
+	position: absolute;
+	top: -0.35em;
+	width: 1.1em;
+	height: 1.1em;
+	margin-left: -0.55em;
+	border-radius: 50%;
+	background: var(--sel-text);
+	border: 2px solid var(--sel);
+}
+
+.bx-aphead {
+	font-size: 1.05em;
+	font-weight: bold;
+	color: var(--accent);
+	letter-spacing: 0.02em;
+	margin: 0 0 0.6em;
+}
+
+.bx-fbtn {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: baseline;
+	height: 2.1em;
+	margin: 0;
+	padding: 0 0.7em;
+	font-family: inherit;
+	font-size: 1em;
+	font-weight: bold;
+	color: var(--sel-text);
+	background: var(--sel);
+	border: none;
+	border-radius: 3px 0 0 3px;
+	cursor: pointer;
+	line-height: 2.1em;
+}
+
+.bx-fbtn:hover { background: #2e6aa4; }
+
+.bx-fsub {
+	font-size: 0.65em;
+	color: var(--sel-text);
+	margin-left: 0.6em;
+	opacity: 0.8;
+}
+
+.bx-fbtn2 {
+	flex: 0 0 auto;
+	margin: 0 0 0 1px;
+	padding: 0 0.6em;
+	font-family: inherit;
+	font-size: 0.75em;
+	font-weight: bold;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 0 3px 3px 0;
+	cursor: pointer;
+	height: 2.8em;           /* = 2.1em of the row at font-size 0.75em */
+}
+
+.bx-fbtn2:hover { background: var(--btn-hover); }
+
+.bx-fname {
+	flex: 1 1 auto;
+	min-width: 0;
+	font-size: 0.85em;
+	color: var(--text);
+	margin-left: 0.8em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-rwy {
+	flex: 0 0 auto;
+	font-size: 0.72em;
+	font-weight: bold;
+	color: var(--chip-auto-text);
+	background: var(--chip-auto);
+	border: 1px solid var(--chip-auto-line);
+	border-radius: 2px;
+	padding: 0.05em 0.45em;
+	margin-right: 0.4em;
+}
+
+.bx-atis {
+	font-size: 0.85em;
+	color: var(--text);
+	line-height: 1.5;
+	background: var(--note);
+	border-left: 3px solid var(--info-bar);
+	border-radius: 3px;
+	padding: 0.5em 0.7em;
+	margin-top: 0.6em;
+	white-space: pre-line;
+}
+
+/* ---- Overlays: prompts, warnings, pickers ---- */
+
+.bx-ovl {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(8, 10, 12, 0.72);
+	overflow-y: auto;
+	padding: 4.6em 1em 1em;
+	z-index: 10;
+}
+
+.bx-pk {
+	width: 34em;
+	max-width: 100%;
+	margin: 0 auto;
+	background: var(--card);
+	border: 1px solid var(--sel-line);
+	border-radius: 5px;
+	padding: 0.9em 1em 1em;
+}
+
+.bx-ovtitle {
+	font-size: 1.15em;
+	font-weight: bold;
+	color: var(--accent);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+
+.bx-ovtitle.orange { color: var(--warn); }
+.bx-ovtitle.red { color: #e07070; }
+
+.bx-ovtext {
+	color: var(--text-hi);
+	line-height: 1.5;
+	margin-top: 0.6em;
+	white-space: pre-line;
+}
+
+.bx-plist {
+	margin-top: 0.2em;
+}
+
+.bx-popt {
+	display: block;
+	width: 100%;
+	text-align: left;
+	margin: 0 0 0.25em;
+	padding: 0.5em 0.7em;
+	font-family: inherit;
+	font-size: 0.95em;
+	color: var(--text-hi);
+	background: var(--note);
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.bx-popt:hover { border-color: #48545c; }
+
+.bx-popt.on {
+	color: var(--sel-text);
+	background: var(--sel);
+	border-color: var(--sel-line);
+	font-weight: bold;
+}
+
+.bx-pkfoot {
+	display: flex;
+	margin-top: 0.9em;
+	padding-top: 0.8em;
+	border-top: 1px solid var(--card-line);
+}
+
+.bx-pkfoot .bx-btn {
+	height: 2.8em;
+}
+
+/* ---- Toast ---- */
+
+.bx-toast {
+	position: absolute;
+	left: 50%;
+	bottom: 1.2em;
+	width: 26em;
+	max-width: 90%;
+	margin-left: -13em;
+	padding: 0.6em 1em;
+	text-align: center;
+	font-weight: bold;
+	color: var(--on-text);
+	background: var(--on);
+	border: 1px solid #2e9a64;
+	border-radius: 4px;
+	z-index: 20;
+}
+
+.bx-toast.err {
+	color: var(--red-text);
+	background: var(--red);
+	border-color: #b04848;
+}
+
+/* ---- ATIS card (ATC page) ---- */
+
+.bx-atisletter {
+	flex: 0 0 auto;
+	font-size: 0.85em;
+	font-weight: bold;
+	color: var(--sel-text);
+	background: var(--sel);
+	border-radius: 2px;
+	padding: 0.1em 0.5em;
+	margin-left: 0.8em;
+}
+
+.bx-atisrow {
+	display: flex;
+	align-items: center;
+}
+
+.bx-atislabel {
+	flex: 0 0 auto;
+	font-size: 0.85em;
+	color: var(--muted);
+	letter-spacing: 0.04em;
+	margin-right: 0.9em;
+}
+
+.bx-atisicao {
+	flex: 0 0 auto;
+	font-weight: bold;
+	color: var(--accent);
+	margin-right: 0.8em;
+}
+
+/* airport buttons as high as the frequency button next to them */
+.bx-atisseg {
+	flex: 0 0 auto;
+	max-width: 40%;
+	margin-right: 0.8em;
+}
+
+.bx-atisseg .bx-seg button {
+	height: 2.47em;
+	line-height: 2.4em;
+}
+
+.bx-atiscard {
+	padding: 0.4em 0.7em;
+	margin-bottom: 0.45em;
+}
+
+/* two lines; a tap shows the whole text */
+.bx-atiscard .bx-atis {
+	margin-top: 0.35em;
+	padding: 0.25em 0.6em;
+	font-size: 0.78em;
+	line-height: 1.4;
+	max-height: 3.3em;           /* 2 lines + padding (border-box) */
+	overflow: hidden;
+	white-space: normal;
+	cursor: pointer;
+}
+
+.bx-atiscard .bx-atis.open {
+	max-height: none;
+}
+
+/* ---- Hover information ---- */
+
+.bx-tip {
+	position: absolute;
+	max-width: 24em;
+	padding: 0.45em 0.7em;
+	font-size: 0.82em;
+	line-height: 1.4;
+	color: var(--text-hi);
+	background: #2a3038;
+	border: 1px solid var(--sel-line);
+	border-radius: 4px;
+	z-index: 30;
+	pointer-events: none;
+}
+
+/* ---- FREQ: a group in one line ---- */
+
+.bx-card.bx-fgroup {
+	padding: 0.45em 0.8em;
+	margin-bottom: 0.45em;
+}
+
+.bx-fgrow {
+	display: flex;
+	align-items: flex-start;
+}
+
+.bx-fglabel {
+	flex: 0 0 7.5em;
+	font-size: 0.85em;
+	color: var(--muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	padding-top: 0.6em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-fgitems {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.bx-fline {
+	display: flex;
+	align-items: flex-start;
+}
+
+.bx-fline + .bx-fline {
+	margin-top: 0.3em;
+}
+
+.bx-fcell {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding-right: 0.8em;
+}
+
+.bx-fbtns {
+	display: flex;
+	align-items: center;
+}
+
+/* name and tags right under the frequency */
+.bx-fsubline {
+	display: flex;
+	align-items: center;
+	margin-top: 0.2em;
+	overflow: hidden;
+}
+
+.bx-fsubline .bx-fname {
+	flex: 0 1 auto;
+	margin-left: 0;
+	font-size: 0.8em;
+}
+
+.bx-ftags {
+	display: flex;
+	align-items: center;
+	margin-top: 0.25em;
+	overflow: hidden;
+}
+
+.bx-ftags .bx-tag,
+.bx-ftags .bx-rwy {
+	flex: 0 0 auto;
+	margin: 0 0.4em 0 0;
+}
+
+/* ---- Text field (SETUP: SimBrief) ---- */
+
+.bx-frow2 {
+	display: flex;
+	align-items: center;
+	margin-top: 0.3em;
+}
+
+.bx-frow2 .bx-field {
+	flex: 1 1 auto;
+	margin-right: 0.7em;
+}
+
+.bx-frow2 .bx-btn {
+	flex: 0 0 8em;
+}
+
+.bx-field {
+	position: relative;
+	min-width: 0;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	background: var(--bg);
+	padding: 0.45em 0.6em;
+	margin-top: 0.5em;
+}
+
+.bx-fieldlabel {
+	position: absolute;
+	top: -0.75em;
+	left: 0.5em;
+	padding: 0 0.3em;
+	font-size: 0.72em;
+	color: var(--muted);
+	background: var(--card);
+}
+
+.bx-field input {
+	display: block;
+	width: 100%;
+	border: none;
+	outline: none;
+	background: transparent;
+	font-family: inherit;
+	font-size: 1em;
+	color: var(--text-hi);
+	padding: 0.1em 0;
+	margin: 0;
+}
+
+/* ---- MAP page ---- */
+
+.bx-dim {
+	font-weight: normal;
+	color: var(--muted);
+}
+
+.bx-mapctl {
+	display: flex;
+	align-items: center;
+	margin-bottom: 0.5em;
+}
+
+.bx-mapseg {
+	flex: 0 0 11em;
+	margin-right: 0.8em;
+}
+
+.bx-maprange {
+	flex: 0 0 auto;
+	min-width: 4.6em;
+	text-align: center;
+	font-weight: bold;
+	color: var(--text-hi);
+}
+
+.bx-mapinfo {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-left: 1em;
+	font-size: 0.82em;
+	color: var(--muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.bx-mapinfo.warn {
+	color: var(--warn);
+}
+
+.bx-mapbox {
+	position: relative;
+	height: 24em;
+	overflow: hidden;
+	background: #0f1b27;     /* water (BASEMAP_COLORS.water) */
+	border: 1px solid var(--card-line);
+	border-radius: 4px;
+}
+
+.bx-mapsvg {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.bx-maplabels {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.bx-maplbl {
+	position: absolute;
+	font-size: 0.72em;
+	font-weight: bold;
+	color: #b0b8c0;
+	white-space: nowrap;
+}
+
+.bx-maplbl.apt {
+	font-size: 0.82em;
+	color: #8ee0b4;
+}
+
+.bx-maplbl.next {
+	color: #e8a0e8;
+}
+
+.bx-mapring {
+	position: absolute;
+	font-size: 0.68em;
+	color: #5c6470;
+	white-space: nowrap;
+}
+
+.bx-mapnorth {
+	position: absolute;
+	left: 0.6em;
+	top: 0.4em;
+	font-weight: bold;
+	color: var(--muted);
+}
+
+.bx-mapnote {
+	position: absolute;
+	right: 0.7em;
+	bottom: 0.5em;
+	font-size: 0.8em;
+	color: var(--warn);
+}
+
+.bx-mapempty {
+	padding: 2em 1.5em;
+	text-align: center;
+	color: var(--muted);
+}
+
+/* ---- ATC page: log and actions side by side (built by script) ---- */
+
+.bx-cols {
+	display: flex;
+	align-items: flex-start;
+	margin: 0 -0.35em;
+}
+
+.bx-col {
+	flex: 0 0 auto;
+	min-width: 0;
+	padding: 0 0.35em;
+}
+
+/* same height as the log card (set by script); the list scrolls inside */
+.bx-actcard {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.bx-actcard .bx-alist {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+/* country names (Natural Earth), under the route labels */
+.bx-mapcountry {
+	position: absolute;
+	text-align: center;
+	font-size: 0.72em;
+	font-weight: bold;
+	letter-spacing: 0.08em;
+	color: #6a7480;
+	white-space: nowrap;
+}
+
+/* traffic labels (relative altitude like on a TCAS) */
+.bx-maptfc {
+	position: absolute;
+	font-size: 0.66em;
+	line-height: 1.2;
+	color: #e8a0d4;
+	white-space: nowrap;
+}
+
+/* within 1000 ft of us */
+.bx-maptfc.near {
+	font-weight: bold;
+	color: #ff6ec7;
+}
+
+.bx-maptfccs {
+	font-weight: bold;
+	color: #ff9ed8;
+}
+
+.bx-mapctl .bx-toggle {
+	margin-left: 0.8em;
+}
+
+/* ---- MAP: layer switches, overlays, profile ---- */
+
+.bx-maplayers {
+	display: flex;
+	align-items: center;
+	margin: -0.15em 0 0.5em;
+	overflow: hidden;
+}
+
+.bx-maplayk {
+	flex: 0 0 auto;
+	font-size: 0.72em;
+	color: var(--muted);
+	letter-spacing: 0.04em;
+	margin-right: 0.6em;
+}
+
+.bx-layer {
+	flex: 0 0 auto;
+	height: 1.9em;
+	line-height: 1.9em;
+	padding: 0 0.7em;
+	margin: 0 0.35em 0 0;
+	font-family: inherit;
+	font-size: 0.76em;
+	font-weight: bold;
+	text-transform: uppercase;
+	color: var(--btn-text);
+	background: var(--btn);
+	border: none;
+	border-radius: 3px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.bx-layer:hover { background: var(--btn-hover); }
+.bx-layer.on { color: var(--on-text); background: var(--on); }
+.bx-layer.on:hover { background: #227a50; }
+
+.bx-ok { color: #3cb878; }
+.bx-late { color: var(--warn); }
+
+.bx-mapplan {
+	font-size: 0.86em;
+	font-weight: normal;
+	color: #8fb4d8;
+}
+
+.bx-mapplace {
+	position: absolute;
+	font-size: 0.66em;
+	color: #8a949e;
+	white-space: nowrap;
+}
+
+.bx-mapplace.apt {
+	font-size: 0.62em;
+	font-weight: bold;
+	color: #6fbf98;
+}
+
+.bx-mapatc,
+.bx-mapmetar {
+	position: absolute;
+	font-size: 0.72em;
+	line-height: 1.45;
+	color: var(--text-hi);
+	background: #12181f;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	padding: 0.35em 0.6em;
+}
+
+.bx-mapatc {
+	right: 0.6em;
+	top: 0.5em;
+	text-align: right;
+}
+
+.bx-mapmetar {
+	left: 0.6em;
+	bottom: 0.5em;
+	max-width: 72%;
+}
+
+.bx-mapatck {
+	font-weight: bold;
+	color: var(--accent);
+	margin-right: 0.6em;
+}
+
+.bx-mapatc .bx-mapatck {
+	margin-right: 0.5em;
+}
+
+.bx-mapprof {
+	position: relative;
+	display: none;
+	margin-top: 0.5em;
+	overflow: hidden;
+	background: #12181f;
+	border: 1px solid var(--card-line);
+	border-radius: 4px;
+}
+
+.bx-profsvg {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+
+.bx-proflbl,
+.bx-profmax {
+	position: absolute;
+	font-size: 0.66em;
+	font-weight: bold;
+	color: #b0b8c0;
+	white-space: nowrap;
+}
+
+.bx-proflbl.apt { color: #8ee0b4; }
+.bx-profmax { color: var(--muted); }
+
+/* ATC to you: bold, light blue, a blue bar on a dark blue ground (stands out
+   from your own calls, other traffic and ATC to other traffic) */
+.bx-msg.atc {
+	background: #13243a;
+	border-left: 3px solid #5b9bd8;
+	border-radius: 2px;
+	padding-left: 0.5em;
+	margin: 0.15em 0;
+}
+
+.bx-msg.atc .bx-mtag {
+	color: #8cc8ff;
+}
+
+.bx-msg.atc .bx-mtext {
+	font-weight: bold;
+	color: #a8d8ff;
+}
+
+/* radio-only traffic (BeyondATC flies it on the radio, not in the sim) */
+.bx-maptfc.radio,
+.bx-maptfc.radio .bx-maptfccs {
+	color: #c9a0f0;
+}
+
+.bx-maplegend {
+	position: absolute;
+	right: 0.7em;
+	bottom: 0.5em;
+	display: flex;
+	align-items: center;
+	font-size: 0.68em;
+	font-weight: bold;
+	color: var(--muted);
+	background: #12181f;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	padding: 0.3em 0.6em;
+}
+
+.bx-lgdot {
+	width: 0.8em;
+	height: 0.8em;
+	border-radius: 2px;
+	background: #ff6ec7;
+	margin: 0 0.4em 0 0.8em;
+}
+
+.bx-lgdot:first-child {
+	margin-left: 0;
+}
+
+.bx-lgdot.radio {
+	background: #b77ee0;
+}
+
+/* the newest message (top of the log): a light frame and a NEW mark */
+.bx-msg.latest {
+	background: #1e2f44;
+	border: 1px solid #8cc8ff;
+	border-radius: 3px;
+	padding-left: 0.4em;
+	margin-bottom: 0.2em;
+}
+
+.bx-msg.atc.latest {
+	background: #1a3352;
+	border-left: 3px solid #8cc8ff;
+}
+
+.bx-mnew {
+	display: block;
+	width: 3.2em;
+	margin-top: 0.3em;
+	font-size: 0.85em;
+	font-weight: bold;
+	text-align: center;
+	color: #0c1a28;
+	background: #8cc8ff;
+	border-radius: 2px;
+}
+
+/* ---- TAXI page (airport map with the taxi route) ---- */
+
+.bx-txclr {
+	margin: 0 0 0.5em;
+	padding: 0.4em 0.7em;
+	background: var(--info);
+	border-left: 3px solid var(--info-bar);
+	border-radius: 3px;
+	color: #a8d8ff;
+	font-weight: bold;
+	font-size: 0.9em;
+}
+
+.bx-txclr.none {
+	color: var(--muted);
+	font-weight: normal;
+	border-left-color: var(--card-line);
+	background: var(--note);
+}
+
+.bx-txclrk {
+	color: var(--muted);
+	font-weight: normal;
+	font-size: 0.85em;
+	margin-right: 0.8em;
+}
+
+.bx-txvia {
+	display: inline-block;
+	padding: 0 0.4em;
+	margin-right: 0.3em;
+	border-radius: 3px;
+	background: #2a3038;
+	color: var(--text-hi);
+}
+
+.bx-txvia.now {
+	background: #1f6fd0;
+	color: #ffffff;
+}
+
+.bx-txvia.next {
+	background: #24476e;
+	color: #cfe6ff;
+}
+
+.bx-txvia.miss {
+	background: var(--chip-miss);
+	color: var(--chip-miss-text);
+}
+
+.bx-taxibox {
+	background: #15191d;
+}
+
+.bx-taxilayer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.bx-txlbl {
+	position: absolute;
+	height: 18px;
+	line-height: 18px;
+	padding: 0 5px;
+	font-size: 12px;
+	border-radius: 3px;
+	background: rgba(20, 24, 28, 0.82);
+	color: #9aa4ae;
+	white-space: nowrap;
+}
+
+.bx-txlbl.route {
+	background: #1f6fd0;
+	color: #ffffff;
+	font-weight: bold;
+}
+
+.bx-txlbl.rwy {
+	background: #d8d8e0;
+	color: #14181c;
+	font-weight: bold;
+}
+
+.bx-txlbl.tfc {
+	background: rgba(13, 34, 54, 0.9);
+	color: #9fd0ff;
+}
+
+.bx-txlegend {
+	position: absolute;
+	left: 0.7em;
+	bottom: 0.5em;
+	font-size: 0.68em;
+	font-weight: bold;
+	color: var(--muted);
+	background: #12181f;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	padding: 0.3em 0.6em;
+}
+
+.bx-txlg {
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin: 0 0.4em 0 0.9em;
+	border-radius: 2px;
+	vertical-align: -0.1em;
+}
+
+.bx-txlg.own { background: #ff9a2e; margin-left: 0; }
+.bx-txlg.ai { background: #5aa8f0; }
+.bx-txlg.park { background: #4f7fa8; }
+.bx-txlg.rt { background: #49a8ff; width: 1.3em; height: 0.3em; vertical-align: 0.15em; }
+.bx-txlg.hs { background: #e8c020; width: 1.1em; height: 0.3em; vertical-align: 0.15em; }
+
+.bx-txsrc {
+	position: absolute;
+	right: 0.7em;
+	bottom: 0.5em;
+	font-size: 0.68em;
+	color: var(--muted);
+	background: #12181f;
+	border: 1px solid var(--card-line);
+	border-radius: 3px;
+	padding: 0.3em 0.6em;
+}
+
+.bx-txlbl.hold {
+	background: #e8c020;
+	color: #14181c;
+	font-weight: bold;
+}
+
+/* ---- MAP / TAXI page of the EFB app: QR code of BATCtoEFB Link ---- */
+
+.bx-lkcols {
+	display: flex;
+	align-items: flex-start;
+}
+
+.bx-lkqr {
+	flex: 0 0 auto;
+	margin-right: 1.4em;
+}
+
+.bx-lkqr .bx-qr {
+	display: block;
+	border-radius: 4px;
+}
+
+.bx-qrwait {
+	width: 12em;
+	height: 12em;
+	line-height: 12em;
+	text-align: center;
+	color: var(--muted);
+	background: var(--note);
+	border-radius: 4px;
+}
+
+.bx-lkinfo {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.bx-lkurl {
+	margin: 0.5em 0 0.6em;
+	font-size: 1.35em;
+	font-weight: bold;
+	color: var(--accent);
+	word-break: break-all;
+}
+
+.bx-lkrow {
+	display: flex;
+	margin-top: 0.35em;
+}
+
+.bx-lkk {
+	flex: 0 0 8em;
+	color: var(--muted);
+	font-size: 0.85em;
+	padding-top: 0.1em;
+}
+
+.bx-lkv {
+	color: var(--text);
+}
+
+.bx-lkv.ok {
+	color: var(--on-text);
+}
+
+/* BATCtoEFB Link: phones and tablets blocked (firewall, Public network) */
+.bx-lkwarn {
+	font-weight: bold;
+	color: #f0c890;
+	background: #3a2a14;
+	border-left: 3px solid var(--warn);
+	border-radius: 2px;
+	padding: 0.45em 0.7em;
+	margin-bottom: 0.6em;
+}
