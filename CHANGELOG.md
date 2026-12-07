@@ -1,3 +1,6 @@
+2.0.2 (2026-12-07)  
+The ATIS on the ATC page now lists the airport's frequencies with COM1 and COM2 buttons - no need to switch to FREQ.  
+
 2.0.1 (2026-12-07)  
 Own icon in Windows "Installed apps" and on the setup file.  
 The release has only the setup now - it installs everything.  
