@@ -1,3 +1,8 @@
+2.0.1 (2026-12-07)  
+Own icon in Windows "Installed apps" and on the setup file.  
+The release has only the setup now - it installs everything.  
+Comes with BusTie-Link 1.1.4.  
+
 2.0.0 (2026-12-07)  
 Phone, tablet and browser now run through BusTie-Link, installed by the setup. It replaces BATCtoEFB Link.  
 The setup takes over your old settings, recorded flights and map tiles. Your devices keep their address.  
