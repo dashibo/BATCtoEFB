@@ -1,3 +1,15 @@
+2.1.0 (2026-12-08)  
+MAP is back on the EFB tablet: a moving map you can drag and zoom, on a terrain, satellite or street map.  
+TAXI is now a layer of the MAP: it closes in on the airport and shows only it, your aircraft, the traffic and your route from the taxi clearance.  
+The same MAP on your phone, tablet and browser, with a panel on the right (closed by default): ATC log, traffic, taxi, flight, route, nearest airports.  
+Layers: VFR chart, IFR LO and IFR HI, terrain check against your altitude, relief, obstacles, airports and heliports, METAR, rain radar - one chart at a time.  
+Tap an airport, VOR, NDB, waypoint, obstacle, weather dot or aircraft for its details.  
+Zoom in fixed steps (mouse wheel, + and -, two fingers), from 265 NM to 120 m.  
+Own map engine, light on the sim: one picture, updated once a second, no flicker.  
+Map cache: BusTie-Link keeps the map tiles on your disk (800 MB by default, set in the setup or in BusTie-Link); emptied only when you ask, or the oldest tiles go when it is full.  
+Glide range and track up are gone for now.  
+Comes with BusTie-Link 1.2.2.  
+
 2.0.2 (2026-12-07)  
 The ATIS on the ATC page now lists the airport's frequencies with COM1 and COM2 buttons - no need to switch to FREQ.  
 

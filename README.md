@@ -1,6 +1,6 @@
 # BATCtoEFB
 
-BeyondATC on the EFB tablet of Microsoft Flight Simulator 2024: ATC log, actions, radios, frequencies and settings, without the toolbar window. With BusTie-Link you also get the app on your phone, tablet or browser, with a moving map, a taxi map and a briefing page.
+BeyondATC on the EFB tablet of Microsoft Flight Simulator 2024: ATC log, actions, radios, frequencies and settings, without the toolbar window. A moving map with VFR and IFR charts and TAXI, on the tablet too. With BusTie-Link you also get the app on your phone, tablet or browser, with the map and a briefing page.
 
 ![BATCtoEFB on the EFB tablet](docs/images/01-efb-atc.png)
 
@@ -32,4 +32,4 @@ Freeware by kobiwaldi. If you like it: [ko-fi.com/devnull53891](https://ko-fi.co
 ## Disclaimer
 Not affiliated with Microsoft, Asobo or BeyondATC. You need the BeyondATC app. For flight simulation only.
 
-Map data: Natural Earth, open flightmaps, OpenStreetMap contributors, FOCA / BAZL, Terrain Tiles (Mapzen, USGS). Weather: VATSIM, Aviation Weather Center, RainViewer.
+Map data: Esri, open flightmaps, OpenStreetMap contributors, FOCA / BAZL, Terrain Tiles (Mapzen, USGS). Weather: VATSIM, Aviation Weather Center, RainViewer.
