@@ -1,3 +1,15 @@
+2.2.0 (2026-12-09)  
+Made for BeyondATC 1.11.6 EA (Experimental) - shown in gold under the title.  
+Start page like BeyondATC's new menu: IFR - SimBrief, VFR - SimBrief and VFR - Sim (from your position in the sim, no departure or destination needed); a .pln file is chosen in BeyondATC.  
+Emergency line under the title: Mayday, Pan Pan, minimum fuel, squawk 7700 / 7600 - with a button to the nearest airports.  
+Tap the ATIS: every frequency of departure, destination and en route, in the order of a flight.  
+Approach / Departure is called RADAR where BeyondATC says so (TRACON in the US).  
+TAXI: a backtrack is drawn on the runway, up to the threshold to line up.  
+MAP: the alternates of your SimBrief plan (up to 4) with their own LAYERS switch; ROUTE shows how far they are from the destination.  
+Show Traffic, Show CPDLC and the language are the same on the EFB tablet and on your devices.  
+VFR flights without a destination work on ATC and FREQ.  
+Comes with BusTie-Link 1.2.7.  
+
 2.1.1 (2026-12-09)  
 IFR LO and IFR HI show the airways, VORs and NDBs again - on the EFB tablet, phone, tablet and browser (they stayed empty in 2.1.0).  
 Comes with BusTie-Link 1.2.6.  
