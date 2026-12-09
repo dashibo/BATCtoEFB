@@ -1,3 +1,7 @@
+2.1.1 (2026-12-09)  
+IFR LO and IFR HI show the airways, VORs and NDBs again - on the EFB tablet, phone, tablet and browser (they stayed empty in 2.1.0).  
+Comes with BusTie-Link 1.2.6.  
+
 2.1.0 (2026-12-08)  
 MAP is back on the EFB tablet: a moving map you can drag and zoom, on a terrain, satellite or street map.  
 TAXI is now a layer of the MAP: it closes in on the airport and shows only it, your aircraft, the traffic and your route from the taxi clearance.  
