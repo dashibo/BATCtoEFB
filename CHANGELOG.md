@@ -1,3 +1,14 @@
+2.3.0 (2026-12-10)  
+New look: a clean design on the EFB tablet, phone, tablet and browser - the EFB's own font, text tabs at the top, quiet cards and slim outline buttons.  
+ATC log: calls to you sit in a green box, the newest one marked NEW; CPDLC messages in amber.  
+MAP rebuilt: a new map with LAYERS in two columns, a smoother map on your phone, tablet or browser, and the panel on the right as before.  
+MAP: tap an airport - its approaches, arrivals (STAR) and departures (SID) from the sim, drawn on the map with altitudes and speeds (switch: Procedures in LAYERS).  
+MAP: range rings around you (10 to 50 NM) and a heading bug line ahead of you, as on the GTN 750 - each with its own switch in LAYERS.  
+SETTINGS rebuilt: cards in columns, one line per option, small switches. The SimBrief Pilot ID, "Phones and tablets may control BeyondATC" and BATCtoEFB's own map cache (500 MB, 800 MB or 1 GB, CLEAR CACHE) are set right here and kept by BusTie-Link.  
+Error log: its own switch on SETTINGS (off by default) records only errors - nothing is logged otherwise. For a bug report BusTie-Link can write a full log file into the app's logs folder.  
+Your phone, tablet or browser opens again on the page you left.  
+Comes with BusTie-Link 1.2.8.  
+
 2.2.0 (2026-12-09)  
 Made for BeyondATC 1.11.6 EA (Experimental) - shown in gold under the title.  
 Start page like BeyondATC's new menu: IFR - SimBrief, VFR - SimBrief and VFR - Sim (from your position in the sim, no departure or destination needed); a .pln file is chosen in BeyondATC.  
