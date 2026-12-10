@@ -1,3 +1,7 @@
+2.3.2 (2026-12-11)  
+Update notice: when a new version of BATCtoEFB is out, a banner at the top (close it with x), a small bell on the SETTINGS tab and an Update panel at the end of SETTINGS, each with What is new.  
+Includes BusTie-Link 1.2.12.  
+
 2.3.1 (2026-12-10)  
 SEND A BUG REPORT on SETTINGS: one tap sends the developer what is needed to find a bug - the logs, what BusTie-Link shows and the versions, plus what happened in your own words (up to 300 characters, with a counter) and, if you like, your e-mail. Your user name, computer name, IP addresses and access data are removed first, and nothing is sent unless you press SEND. Without internet the report is saved on your desktop. Needs BusTie-Link 1.2.10.  
 Top right: a third status, BusTie-Link, next to Sim and BATC - green when the tablet reaches BusTie-Link, red when it does not.  
