@@ -1,3 +1,8 @@
+2.3.1 (2026-12-10)  
+SEND A BUG REPORT on SETTINGS: one tap sends the developer what is needed to find a bug - the logs, what BusTie-Link shows and the versions, plus what happened in your own words (up to 300 characters, with a counter) and, if you like, your e-mail. Your user name, computer name, IP addresses and access data are removed first, and nothing is sent unless you press SEND. Without internet the report is saved on your desktop. Needs BusTie-Link 1.2.10.  
+Top right: a third status, BusTie-Link, next to Sim and BATC - green when the tablet reaches BusTie-Link, red when it does not.  
+Comes with BusTie-Link 1.2.10.  
+
 2.3.0 (2026-12-10)  
 New look: a clean design on the EFB tablet, phone, tablet and browser - the EFB's own font, text tabs at the top, quiet cards and slim outline buttons.  
 ATC log: calls to you sit in a green box, the newest one marked NEW; CPDLC messages in amber.  
