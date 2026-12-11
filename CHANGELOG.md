@@ -1,3 +1,8 @@
+2.3.3 (2026-12-11)  
+New: Stopbars in the sim - red stopbar lights at the runway holding points around you (the runways in use, within 600 m), right on the taxiway. Your bar turns green when ATC clears you (cross runway, backtrack, line up, take-off) and red again once you rolled past it; in the air they go away. Their brightness follows the sun.  
+Switch on SETTINGS: "Stopbars in the sim" (off by default) - on the EFB tablet and on your phone, tablet or browser. The EFB tablet places them, so the BATCtoEFB app must run in the sim.  
+Comes with BusTie-Link 1.2.15.  
+
 2.3.2 (2026-12-11)  
 Update notice: when a new version of BATCtoEFB is out, a banner at the top (close it with x), a small bell on the SETTINGS tab and an Update panel at the end of SETTINGS, each with What is new.  
 Includes BusTie-Link 1.2.12.  
