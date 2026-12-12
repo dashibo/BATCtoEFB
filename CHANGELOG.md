@@ -1,3 +1,13 @@
+2.3.4 (2026-12-12)  
+Stopbars: each bar is now one object, right on the runway holding line - across the taxiway, level, up to 7 lamps - and only at the runway holding points, not at the ILS holding points farther out. Much brighter by day, with a stronger glow.  
+Stopbars: your bar turns green at line up, take-off or backtrack also without a taxi route, and where your route ends at a holding point farther out.  
+Stopbars: lighter on the sim - only the next bars on your taxi route and the holding points of your runway, and only within 1.5 km of you.  
+Stopbars on the TAXI map: red across the taxiway at the runway holding points, green when you are cleared (EFB tablet) - switch in LAYERS.  
+The stopbar switch is now the same on the EFB tablet and on your phone, tablet or browser.  
+MAP: smoother - the terrain check is worked out once per map tile, the sim's AI traffic is read every 5 s and only while the map is open, and the page is laid out only when its size changes.  
+MAP: aircraft in flight are no longer drawn on the ground when BeyondATC reports them so.  
+Comes with BusTie-Link 1.2.16.  
+
 2.3.3 (2026-12-11)  
 New: Stopbars in the sim - red stopbar lights at the runway holding points around you (the runways in use, within 600 m), right on the taxiway. Your bar turns green when ATC clears you (cross runway, backtrack, line up, take-off) and red again once you rolled past it; in the air they go away. Their brightness follows the sun.  
 Switch on SETTINGS: "Stopbars in the sim" (off by default) - on the EFB tablet and on your phone, tablet or browser. The EFB tablet places them, so the BATCtoEFB app must run in the sim.  
